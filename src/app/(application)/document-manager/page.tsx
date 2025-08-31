@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import { File, Search, Filter } from "lucide-react";
-import FileUpload from "@/component/document-manager/FileUpload";
-import DocumentCard from "@/component/document-manager/DocumentCard";
+import FileUpload from "@/components/document-manager/FileUpload";
+import DocumentCard from "@/components/document-manager/DocumentCard";
 import { Document } from "@/types";
 
 export default function DocumentManagerPage() {

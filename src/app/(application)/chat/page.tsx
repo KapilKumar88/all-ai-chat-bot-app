@@ -2,8 +2,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Send, Sparkles, Image, Paperclip } from "lucide-react";
 import { ChatMessage as ChatMessageType } from "@/types";
-import ChatMessage from "@/component/chat/ChatMessage";
-import TypingIndicator from "@/component/chat/TypingIndicator";
+import ChatMessage from "@/components/chat/ChatMessage";
+import TypingIndicator from "@/components/chat/TypingIndicator";
 
 export default function ChatPage() {
   const [messages, setMessages] = useState<ChatMessageType[]>([
