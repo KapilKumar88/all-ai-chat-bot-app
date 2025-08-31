@@ -1,0 +1,14 @@
+#client side configuration
+NEXT_PUBLIC_APP_NAME="DocuAi"
+
+
+
+# Server Side Configuration
+ENCRYPTION_ALGORITHM=
+
+MAIL_HOST=
+MAIL_USERNAME=
+MAIL_PASSWORD=
+MAIL_SECURE=
+MAIL_PORT=
+MAIL_FROM_ADDRESS=
