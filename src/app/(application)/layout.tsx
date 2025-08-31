@@ -1,11 +1,18 @@
+import { auth } from "@/auth";
 import NavBar from "./_partials/nav-bar";
 import SideBar from "./_partials/side-bar";
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
 
-export default function ApplicationLayout({
+export default async function ApplicationLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await getServerSession(auth);
+  if (!session) {
+    redirect("/login");
+  }
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0f172a] via-[#7c3aed]/20 to-[#0f172a]">
       {/* Background Effects */}
