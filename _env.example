@@ -6,6 +6,9 @@ NEXT_PUBLIC_APP_NAME="DocuAi"
 # Server Side Configuration
 ENCRYPTION_ALGORITHM=
 
+
+DATABASE_URL="postgresql://postgres:password@localhost:5432/all-ai-chat-application?schema=public"
+
 MAIL_HOST=
 MAIL_USERNAME=
 MAIL_PASSWORD=
