@@ -1,3 +1,4 @@
+import SignOutButton from "@/components/auth/SignOutButton";
 import {
   Home,
   FileText,
@@ -63,7 +64,7 @@ export default function SideBar() {
       </nav>
 
       {/* Bottom Section */}
-      <div className="absolute bottom-4 left-4 right-4">
+      {/* <div className="absolute bottom-4 left-4 right-4">
         <div className="bg-gradient-to-r from-purple-600/20 to-cyan-600/20 backdrop-blur-sm rounded-xl p-4 border border-white/10">
           <div className="flex items-center gap-2 mb-2">
             <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
@@ -73,7 +74,8 @@ export default function SideBar() {
             Ready to assist with your documents
           </p>
         </div>
-      </div>
+      </div> */}
+     <SignOutButton />  
     </div>
   );
 }

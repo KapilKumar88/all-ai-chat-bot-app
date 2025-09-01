@@ -1,7 +1,6 @@
 import { auth } from "@/auth";
 import NavBar from "./_partials/nav-bar";
 import SideBar from "./_partials/side-bar";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 
 export default async function ApplicationLayout({
@@ -9,7 +8,7 @@ export default async function ApplicationLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const session = await getServerSession(auth);
+  const session = await auth();
   if (!session) {
     redirect("/login");
   }
