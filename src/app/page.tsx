@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { getServerSession } from "next-auth";
 import { auth } from "@/auth";
 
 export default async function Home() {
-  const session = await getServerSession(auth);
+  const session = await auth();
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#0f172a] via-[#7c3aed]/20 to-[#0f172a]">
       <div className="bg-slate-900/90 p-10 rounded-2xl shadow-2xl border border-white/10 flex flex-col items-center">
