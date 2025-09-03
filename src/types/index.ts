@@ -17,6 +17,15 @@ export interface ChatMessage {
   documentRefs?: string[];
 }
 
+export interface ChatSession {
+  id: string;
+  title: string;
+  lastMessage: string;
+  timestamp: Date;
+  messages: ChatMessage[];
+  documentContext?: string[];
+}
+
 export interface GeneratedImage {
   id: string;
   url: string;

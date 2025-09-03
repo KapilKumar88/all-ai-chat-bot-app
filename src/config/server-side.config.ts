@@ -10,6 +10,14 @@ type ServerSideConfig = {
     MAIL_PORT: string;
     MAIL_FROM_ADDRESS: string;
   };
+  AI_MODELS: {
+    OLLAMA: {
+      HOST: string;
+      PORT: string;
+      API_KEY: string;
+      MODEL: string;
+    };
+  };
 };
 
 const serverSideConfig: ServerSideConfig = Object.freeze({
@@ -22,6 +30,14 @@ const serverSideConfig: ServerSideConfig = Object.freeze({
     MAIL_SECURE: process.env.MAIL_SECURE,
     MAIL_PORT: process.env.MAIL_PORT,
     MAIL_FROM_ADDRESS: process.env.MAIL_FROM_ADDRESS,
+  },
+  AI_MODELS: {
+    OLLAMA: {
+      HOST: process.env.OLLAMA_HOST,
+      PORT: process.env.OLLAMA_PORT,
+      API_KEY: process.env.OLLAMA_API_KEY,
+      MODEL: process.env.OLLAMA_MODEL,
+    },
   },
 }) as ServerSideConfig;
 

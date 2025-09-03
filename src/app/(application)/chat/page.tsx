@@ -4,17 +4,15 @@ import { Send, Sparkles, Image, Paperclip } from "lucide-react";
 import { ChatMessage as ChatMessageType } from "@/types";
 import ChatMessage from "@/components/chat/ChatMessage";
 import TypingIndicator from "@/components/chat/TypingIndicator";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport } from "ai";
 
 export default function ChatPage() {
-  const [messages, setMessages] = useState<ChatMessageType[]>([
-    {
-      id: "1",
-      type: "ai",
-      content:
-        "Hello! I'm your AI document assistant. I can help you analyze your documents, answer questions about their content, and even generate images based on the information. What would you like to know?",
-      timestamp: new Date(),
-    },
-  ]);
+  const { messages, sendMessage, status } = useChat({
+    transport: new DefaultChatTransport({
+      api: "/api/v1/chat",
+    }),
+  });
 
   const [inputMessage, setInputMessage] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -22,12 +20,6 @@ export default function ChatPage() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  /**
-   * Scroll to the bottom of the chat window smoothly.
-   * @remarks
-   * This is used to automatically scroll to the bottom of the chat window when the user sends a message
-   * or when the AI is typing a response.
-   */
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
@@ -38,47 +30,8 @@ export default function ChatPage() {
 
   const handleSendMessage = async () => {
     if (!inputMessage.trim()) return;
-
-    const userMessage: ChatMessageType = {
-      id: Date.now().toString(),
-      type: "user",
-      content: inputMessage,
-      timestamp: new Date(),
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
+    sendMessage({ text: inputMessage });
     setInputMessage("");
-    setIsTyping(true);
-
-    // Simulate AI response
-    setTimeout(() => {
-      const aiMessage: ChatMessageType = {
-        id: (Date.now() + 1).toString(),
-        type: "ai",
-        content: generateAIResponse(inputMessage),
-        timestamp: new Date(),
-        images:
-          inputMessage.toLowerCase().includes("image") ||
-          inputMessage.toLowerCase().includes("visual")
-            ? [
-                `https://images.pexels.com/photos/4164418/pexels-photo-4164418.jpeg?auto=compress&cs=tinysrgb&w=400`,
-              ]
-            : undefined,
-      };
-      setMessages((prev) => [...prev, aiMessage]);
-      setIsTyping(false);
-    }, 1000 + Math.random() * 2000);
-  };
-
-  const generateAIResponse = (input: string): string => {
-    const responses = [
-      "I've analyzed your documents and found several key insights. Based on the content, I can see patterns in your data that suggest...",
-      "Looking at your uploaded documents, I notice some important trends. Let me break down what I found...",
-      "Great question! From what I can see in your documents, here's what the data reveals...",
-      "I've processed the information from your files. Here are the main takeaways and recommendations...",
-      "Based on the document analysis, I can provide you with detailed insights about...",
-    ];
-    return responses[Math.floor(Math.random() * responses.length)];
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -100,7 +53,7 @@ export default function ChatPage() {
       timestamp: new Date(),
     };
 
-    setMessages((prev) => [...prev, userMessage]);
+    // setMessages((prev) => [...prev, userMessage]);
     setIsTyping(true);
 
     setTimeout(() => {
@@ -115,7 +68,7 @@ export default function ChatPage() {
           `https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=600`,
         ],
       };
-      setMessages((prev) => [...prev, aiMessage]);
+      // setMessages((prev) => [...prev, aiMessage]);
       setIsTyping(false);
       setShowImageGenerator(false);
     }, 3000);
